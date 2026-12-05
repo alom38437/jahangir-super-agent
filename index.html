@@ -1,4 +1,4 @@
-
+HTML
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,36 +6,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070d1c">
-<title>JAHANGIR AI SUPER AGENT</title>
+<title>JAHANGIR AI V2 SUPER AGENT</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#070d1c;color:#eaf2ff;font-family:Arial,sans-serif}
-header{padding:22px 15px;text-align:center;background:#101b32;border-bottom:1px solid #24416b}
-header h1{margin:0;color:#55c8ff;font-size:24px}
-header p{font-size:12px;color:#9db6d8}
-main{max-width:850px;margin:auto;padding:14px}
+header{text-align:center;padding:22px 12px;background:#101b32;border-bottom:1px solid #24416b}
+header h1{margin:0;color:#55c8ff;font-size:25px}
+header p,.small{font-size:12px;color:#9db6d8}
+.status{font-size:12px;color:#7edda7;margin-top:8px}
+main{max-width:900px;margin:auto;padding:13px}
 .card{background:#101b30;border:1px solid #243e63;border-radius:15px;padding:15px;margin-bottom:14px}
 h2{font-size:17px;color:#63caff;margin:0 0 12px}
+h3{font-size:14px;color:#8bdcff}
 button,select,input,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:12px;background:#147bc0;color:white;font-weight:bold;cursor:pointer}
+button{border:0;border-radius:9px;padding:11px;background:#147bc0;color:white;font-weight:bold;cursor:pointer}
 button:active{opacity:.7}
 .secondary{background:#263a59}
 .danger{background:#9c3547}
-input,select,textarea{width:100%;padding:12px;background:#081326;border:1px solid #30496b;border-radius:9px;color:white;margin:5px 0 10px}
+input,select,textarea{width:100%;padding:11px;background:#081326;border:1px solid #30496b;border-radius:9px;color:white;margin:5px 0 10px}
 textarea{min-height:90px;resize:vertical}
+label{font-size:12px;color:#9db6d8}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.agent{background:#0a172b;border:1px solid #294365;border-radius:10px;padding:12px;font-size:13px}
-.agent b{display:block;color:#65caff;margin-bottom:5px}
-.status{color:#7edda7;font-size:12px}
-.orb{width:105px;height:105px;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#6deaff,#1266a9 50%,#09142b 75%);box-shadow:0 0 35px #148edb;display:flex;align-items:center;justify-content:center;font-size:30px}
-#chat{height:220px;overflow:auto;background:#071225;border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
+.agent{background:#0a172b;border:1px solid #294365;border-radius:11px;padding:12px}
+.agent b{display:block;color:#65caff;margin-bottom:6px}
+.agent p{font-size:12px;color:#a9bdd8;margin:0 0 9px}
+.agent button{width:100%;padding:9px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.orb{width:100px;height:100px;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#6deaff,#1266a9 50%,#09142b 75%);box-shadow:0 0 35px #148edb;display:flex;align-items:center;justify-content:center;font-size:32px}
+#chat{height:230px;overflow:auto;background:#071225;border-radius:10px;padding:10px;margin:10px 0;font-size:14px}
 .msg{padding:9px;margin:7px 0;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
 .user{background:#153b60}
 .bot{background:#17263b}
-.small{font-size:12px;color:#9bb2d1}
-.row{display:flex;gap:8px}
-.row>*{flex:1;min-width:0}
 .output{white-space:pre-wrap;background:#071225;padding:12px;border-radius:10px;min-height:65px;font-size:13px;overflow-wrap:anywhere}
+.item{padding:10px;border-bottom:1px solid #294365;font-size:13px}
+.item button{padding:6px 9px;margin:4px}
 footer{text-align:center;color:#8096b4;font-size:11px;padding:20px}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.row{flex-wrap:wrap}}
 </style>
@@ -43,11 +48,12 @@ footer{text-align:center;color:#8096b4;font-size:11px;padding:20px}
 <body>
 <header>
 <h1>⚡ JAHANGIR AI</h1>
-<p>SUPER AGENT · YOUR PERSONAL AI COMMAND CENTER</p>
-<div class="status" id="systemStatus">SYSTEM READY · LOCAL V1</div>
+<p>V2 FREE SUPER AGENT · PERSONAL AI COMMAND CENTER</p>
+<div class="status" id="systemStatus">● SYSTEM READY · V2 LOCAL</div>
 </header>
 
 <main>
+
 <section class="card">
 <h2>🎙️ JARVIS VOICE ASSISTANT</h2>
 <div class="orb">J</div>
@@ -55,64 +61,77 @@ footer{text-align:center;color:#8096b4;font-size:11px;padding:20px}
 <button onclick="startListening()">🎤 Speak</button>
 <button class="secondary" onclick="stopListening()">Stop</button>
 </div>
-<label class="small">Language</label>
+<label>Language</label>
 <select id="language">
 <option value="auto">Auto Detect</option>
 <option value="hi-IN">हिंदी</option>
 <option value="en-IN">English</option>
 <option value="as-IN">অসমীয়া</option>
 </select>
-<label class="small">Voice speed</label>
+<label>Voice speed</label>
 <input id="speed" type="range" min="0.7" max="1.2" step="0.1" value="0.9">
-<p class="small">Deep male voice is selected when your phone/browser offers a suitable voice. Voice availability depends on your device.</p>
 <div id="chat">
-<div class="msg bot">नमस्ते! मैं JAHANGIR AI का शुरुआती असिस्टेंट हूँ। आप बोलकर या लिखकर अपना काम बता सकते हैं।</div>
+<div class="msg bot">नमस्ते! मैं JAHANGIR AI V2 हूँ। बोलकर या लिखकर अपना काम बताइए।</div>
 </div>
 <div class="row">
 <input id="command" placeholder="अपना आदेश लिखें..." onkeydown="if(event.key==='Enter')sendCommand()">
 <button onclick="sendCommand()">Send</button>
 </div>
 <button class="secondary" onclick="clearChat()">Clear Chat</button>
+<p class="small">Voice recognition आपके Chrome और फोन के सपोर्ट पर निर्भर करता है।</p>
 </section>
 
 <section class="card">
 <h2>🤖 YOUR 8 AI AGENTS</h2>
 <div class="grid">
-<div class="agent"><b>01 · CEO Agent</b>Coordinates all agents</div>
-<div class="agent"><b>02 · Personal Agent</b>Daily tasks and reminders</div>
-<div class="agent"><b>03 · Research Agent</b>Research and information</div>
-<div class="agent"><b>04 · Business Agent</b>Business planning and ideas</div>
-<div class="agent"><b>05 · Creator Agent</b>Video and audio planning</div>
-<div class="agent"><b>06 · Communication Agent</b>Messages and email drafts</div>
-<div class="agent"><b>07 · Automation Agent</b>Approved task workflows</div>
-<div class="agent"><b>08 · Security Agent</b>Permissions and activity log</div>
+<div class="agent"><b>01 · CEO Agent</b><p>कमांड को सही एजेंट तक पहुँचाता है।</p><button onclick="runAgent('ceo')">Activate CEO</button></div>
+<div class="agent"><b>02 · Personal Agent</b><p>टास्क, नोट्स और रिमाइंडर।</p><button onclick="runAgent('personal')">Activate Personal</button></div>
+<div class="agent"><b>03 · Research Agent</b><p>वेब पर जानकारी खोजने में मदद।</p><button onclick="runAgent('research')">Activate Research</button></div>
+<div class="agent"><b>04 · Business Agent</b><p>बिजनेस आइडिया और प्लान।</p><button onclick="runAgent('business')">Activate Business</button></div>
+<div class="agent"><b>05 · Creator Agent</b><p>वीडियो स्क्रिप्ट और कंटेंट।</p><button onclick="runAgent('creator')">Activate Creator</button></div>
+<div class="agent"><b>06 · Communication Agent</b><p>मैसेज और ईमेल ड्राफ्ट।</p><button onclick="runAgent('communication')">Activate Communication</button></div>
+<div class="agent"><b>07 · Automation Agent</b><p>आपकी मंजूरी से वेबसाइट खोलना।</p><button onclick="runAgent('automation')">Activate Automation</button></div>
+<div class="agent"><b>08 · Security Agent</b><p>डेटा, अनुमति और Activity Log।</p><button onclick="runAgent('security')">Activate Security</button></div>
 </div>
-<p class="small">V1 agent roles are local workflows, not eight independent cloud AI models.</p>
+<p class="small">ये 8 एजेंट ब्राउज़र में चलने वाले लोकल वर्कफ़्लो हैं, स्वतंत्र क्लाउड AI मॉडल नहीं।</p>
 </section>
 
 <section class="card">
-<h2>🎬 AI VIDEO & AUDIO STUDIO</h2>
-<label class="small">Video topic</label>
+<h2>🧠 AGENT WORKSPACE</h2>
+<label>Choose Agent</label>
+<select id="agentSelect">
+<option value="ceo">CEO Agent</option>
+<option value="personal">Personal Agent</option>
+<option value="research">Research Agent</option>
+<option value="business">Business Agent</option>
+<option value="creator">Creator Agent</option>
+<option value="communication">Communication Agent</option>
+<option value="automation">Automation Agent</option>
+<option value="security">Security Agent</option>
+</select>
+<label>Your instruction</label>
+<textarea id="agentInput" placeholder="उदाहरण: मेरे लिए एक छोटा बिजनेस प्लान बनाओ"></textarea>
+<button onclick="executeAgent()">⚡ Run Agent</button>
+<div id="agentOutput" class="output">Agent का परिणाम यहाँ दिखाई देगा।</div>
+<div class="row">
+<button class="secondary" onclick="copyOutput()">Copy Result</button>
+<button class="secondary" onclick="speakOutput()">🔊 Speak</button>
+</div>
+</section>
+
+<section class="card">
+<h2>🎬 CREATOR · VIDEO & AUDIO STUDIO</h2>
+<label>Video topic</label>
 <input id="topic" placeholder="Example: Assam natural beauty">
-<label class="small">Video language</label>
+<label>Video language</label>
 <select id="videoLang">
-<option>Hindi</option>
-<option>English</option>
-<option>Assamese</option>
+<option>Hindi</option><option>English</option><option>Assamese</option>
 </select>
-<label class="small">Duration</label>
-<select id="duration">
-<option>30 seconds</option>
-<option selected>60 seconds</option>
-<option>90 seconds</option>
-</select>
-<label class="small">Video style</label>
+<label>Duration</label>
+<select id="duration"><option>30 seconds</option><option selected>60 seconds</option><option>90 seconds</option></select>
+<label>Video style</label>
 <select id="style">
-<option>Documentary</option>
-<option>Motivational</option>
-<option>Educational</option>
-<option>Travel and Nature</option>
-<option>Business</option>
+<option>Documentary</option><option>Motivational</option><option>Educational</option><option>Travel and Nature</option><option>Business</option>
 </select>
 <button onclick="makeScript()">✨ Create Video Script</button>
 <div id="scriptOutput" class="output">Your video script will appear here.</div>
@@ -120,63 +139,120 @@ footer{text-align:center;color:#8096b4;font-size:11px;padding:20px}
 <button class="secondary" onclick="copyScript()">Copy Script</button>
 <button class="secondary" onclick="speakScript()">🔊 Speak Script</button>
 </div>
-<p class="small">This version creates a starter script. Actual AI video rendering, voice-file export and MP4 creation require a connected generation service.</p>
+<p class="small">यह स्क्रिप्ट तैयार करता है। असली MP4 वीडियो बनाने के लिए अलग वीडियो जनरेशन सेवा चाहिए।</p>
 </section>
 
 <section class="card">
-<h2>📱 SOCIAL MEDIA PUBLISHING</h2>
-<p class="small">Prepare your content, review it and publish manually. Direct account publishing requires official integrations.</p>
+<h2>💬 COMMUNICATION AGENT</h2>
+<label>Message type</label>
+<select id="messageType">
+<option>Work Report</option><option>Professional WhatsApp Message</option><option>Email</option><option>Leave Application</option><option>Reminder Message</option>
+</select>
+<label>Message details</label>
+<textarea id="messageDetails" placeholder="मैसेज में क्या लिखना है?"></textarea>
+<button onclick="makeMessage()">Create Message</button>
+<div id="messageOutput" class="output">आपका मैसेज यहाँ बनेगा।</div>
+<button class="secondary" onclick="copyMessage()">Copy Message</button>
+</section>
+
+<section class="card">
+<h2>💼 BUSINESS AGENT</h2>
+<label>Business idea or interest</label>
+<input id="businessIdea" placeholder="Example: Online clothing business">
+<button onclick="makeBusinessPlan()">Generate Business Plan</button>
+<div id="businessOutput" class="output">आपका बिजनेस प्लान यहाँ दिखाई देगा।</div>
+<button class="secondary" onclick="copyBusiness()">Copy Plan</button>
+</section>
+
+<section class="card">
+<h2>🔎 RESEARCH AGENT</h2>
+<label>Search topic</label>
+<input id="researchQuery" placeholder="क्या जानकारी खोजनी है?">
+<button onclick="searchWeb()">Search on Google</button>
+<p class="small">यह Google Search खोलेगा। परिणामों को स्वयं जाँचें; यह पेज अपने-आप वेब सामग्री नहीं पढ़ता।</p>
+</section>
+
+<section class="card">
+<h2>⚙️ AUTOMATION AGENT</h2>
+<label>Website to open</label>
+<select id="automationSite">
+<option value="https://www.google.com">Google</option>
+<option value="https://www.youtube.com">YouTube</option>
+<option value="https://studio.youtube.com">YouTube Studio</option>
+<option value="https://www.instagram.com">Instagram</option>
+<option value="https://www.facebook.com">Facebook</option>
+<option value="https://web.whatsapp.com">WhatsApp Web</option>
+<option value="https://github.com">GitHub</option>
+</select>
+<label><input type="checkbox" id="automationApproval" style="width:auto"> I approve opening this website</label>
+<button onclick="runAutomation()">Run Approved Action</button>
+<p class="small">यह केवल चुनी हुई वेबसाइट खोलता है। यह दूसरे ऐप्स को अपने-आप नियंत्रित नहीं करता।</p>
+</section>
+
+<section class="card">
+<h2>⏰ PERSONAL TASKS & REMINDERS</h2>
+<label>Task or reminder</label>
+<input id="taskText" placeholder="Example: Call my friend">
+<label>Date and time (for reminder)</label>
+<input id="taskTime" type="datetime-local">
 <div class="row">
-<button onclick="openSocial('youtube')">YouTube Studio</button>
+<button onclick="addTask()">Add Task</button>
+<button class="secondary" onclick="addReminder()">Set Reminder</button>
+</div>
+<div id="taskList"></div>
+<p class="small">रिमाइंडर तभी भरोसेमंद तरीके से चलेंगे जब पेज खुला रहेगा। ब्राउज़र बंद होने पर अलर्ट की गारंटी नहीं है।</p>
+</section>
+
+<section class="card">
+<h2>📱 SOCIAL MEDIA</h2>
+<p class="small">अपना कंटेंट तैयार करें और प्लेटफॉर्म पर जाकर मैन्युअली पोस्ट करें।</p>
+<div class="row">
+<button onclick="openSocial('youtube')">YouTube</button>
 <button onclick="openSocial('instagram')">Instagram</button>
 <button onclick="openSocial('facebook')">Facebook</button>
 </div>
-<label class="small">Publishing approval</label>
+<label>Publishing approval</label>
 <select id="approval">
 <option value="no">Not approved</option>
-<option value="yes">I approve this content for publishing</option>
+<option value="yes">I approve this content</option>
 </select>
-<button onclick="approveContent()">Save Approval Status</button>
+<button onclick="approveContent()">Save Approval</button>
 <p id="approvalStatus" class="small">No content approved.</p>
 </section>
 
 <section class="card">
-<h2>⏰ PERSONAL REMINDERS</h2>
-<label class="small">Reminder message</label>
-<input id="reminderText" placeholder="Example: Call my friend">
-<label class="small">Date and time</label>
-<input id="reminderTime" type="datetime-local">
-<button onclick="addReminder()">Set Reminder</button>
-<div id="reminders"></div>
-<p class="small">Reminders in this starter version work while this page remains open. Browser notification permission may be requested.</p>
+<h2>🛡️ SECURITY AGENT · ACTIVITY LOG</h2>
+<div id="activity" class="output"></div>
+<div class="row">
+<button class="secondary" onclick="exportData()">Export My Data</button>
+<button class="danger" onclick="clearActivity()">Clear Log</button>
+</div>
+<p class="small">आपका टास्क और लॉग इस ब्राउज़र के Local Storage में सेव होता है।</p>
 </section>
 
-<section class="card">
-<h2>🛡️ SECURITY & ACTIVITY LOG</h2>
-<div id="activity" class="output">System started. No external accounts connected.</div>
-<button class="secondary" onclick="exportData()">Export My Local Data</button>
-</section>
 </main>
-
-<footer>JAHANGIR AI SUPER AGENT · V1 · MOBILE WEB EDITION</footer>
+<footer>JAHANGIR AI V2 · FREE LOCAL MOBILE EDITION</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 let recognition=null;
-let reminders=JSON.parse(localStorage.getItem("ja_reminders")||"[]");
 let scriptText="";
+let messageText="";
+let businessText="";
 let approved=false;
+let tasks=JSON.parse(localStorage.getItem("ja_v2_tasks")||"[]");
 
 function log(message){
-const line=new Date().toLocaleString()+" — "+message;
-$("activity").textContent=line+"\n"+$("activity").textContent;
-localStorage.setItem("ja_activity",$("activity").textContent);
+let old=localStorage.getItem("ja_v2_activity")||"";
+let line=new Date().toLocaleString()+" — "+message;
+$("activity").textContent=(line+"\n"+old).slice(0,12000);
+localStorage.setItem("ja_v2_activity",$("activity").textContent);
 }
 
-$("activity").textContent=localStorage.getItem("ja_activity")||"System started. No external accounts connected.";
+$("activity").textContent=localStorage.getItem("ja_v2_activity")||"JAHANGIR AI V2 started.";
 
 function addMessage(text,type){
-const d=document.createElement("div");
+let d=document.createElement("div");
 d.className="msg "+type;
 d.textContent=text;
 $("chat").appendChild(d);
@@ -190,49 +266,16 @@ return "en-IN";
 }
 
 function speak(text){
-if(!("speechSynthesis" in window)){
-addMessage("Speech output is not supported by this browser.","bot");
-return;
-}
+if(!("speechSynthesis" in window))return;
 speechSynthesis.cancel();
-const utter=new SpeechSynthesisUtterance(text);
-const selected=$("language").value;
-utter.lang=selected==="auto"?detectLanguage(text):selected;
-utter.rate=Number($("speed").value);
-const voices=speechSynthesis.getVoices();
-const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(utter.lang.slice(0,2).toLowerCase()));
-const male=candidates.find(v=>/male|david|daniel|google uk english male/i.test(v.name));
-if(male)utter.voice=male;
-speechSynthesis.speak(utter);
-}
-
-function stopListening(){
-if(recognition)recognition.stop();
-if("speechSynthesis" in window)speechSynthesis.cancel();
-$("systemStatus").textContent="SYSTEM READY";
-}
-
-function startListening(){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){
-addMessage("Voice recognition is not available here. Try Chrome and allow microphone permission, or type your command.","bot");
-return;
-}
-recognition=new SR();
-const lang=$("language").value;
-recognition.lang=lang==="auto"?"hi-IN":lang;
-recognition.interimResults=false;
-recognition.maxAlternatives=1;
-recognition.onstart=()=>{$("systemStatus").textContent="LISTENING...";};
-recognition.onresult=e=>{
-const text=e.results[0][0].transcript;
-$("command").value=text;
-sendCommand();
-};
-recognition.onerror=e=>addMessage("Microphone: "+e.error,"bot");
-recognition.onend=()=>{$("systemStatus").textContent="SYSTEM READY";};
-try{recognition.start();}
-catch(e){addMessage("Voice could not start. Please try again.","bot");}
+let u=new SpeechSynthesisUtterance(text);
+let selected=$("language").value;
+u.lang=selected==="auto"?detectLanguage(text):selected;
+u.rate=Number($("speed").value);
+let voices=speechSynthesis.getVoices();
+let candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));
+if(candidates.length)u.voice=candidates[0];
+speechSynthesis.speak(u);
 }
 
 function reply(text,voice=true){
@@ -240,8 +283,32 @@ addMessage(text,"bot");
 if(voice)speak(text);
 }
 
+function stopListening(){
+if(recognition)recognition.stop();
+if("speechSynthesis" in window)speechSynthesis.cancel();
+$("systemStatus").textContent="● SYSTEM READY";
+}
+
+function startListening(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){reply("Voice recognition उपलब्ध नहीं है। Chrome में माइक्रोफोन अनुमति दें या टाइप करें।",false);return;}
+recognition=new SR();
+let lang=$("language").value;
+recognition.lang=lang==="auto"?"hi-IN":lang;
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+recognition.onstart=()=>{$("systemStatus").textContent="● LISTENING";};
+recognition.onresult=e=>{
+$("command").value=e.results[0][0].transcript;
+sendCommand();
+};
+recognition.onerror=e=>reply("Microphone error: "+e.error,false);
+recognition.onend=()=>{$("systemStatus").textContent="● SYSTEM READY";};
+try{recognition.start();}catch(e){reply("Voice start नहीं हुआ। दोबारा कोशिश करें।",false);}
+}
+
 function sendCommand(){
-const text=$("command").value.trim();
+let text=$("command").value.trim();
 if(!text)return;
 $("command").value="";
 addMessage(text,"user");
@@ -249,222 +316,155 @@ handleCommand(text);
 }
 
 function handleCommand(text){
-const t=text.toLowerCase();
-log("Command received: "+text);
+let t=text.toLowerCase();
+log("Command: "+text);
 
-if(/hello|hi|नमस्ते|हेलो|নমস্কাৰ/.test(t)){
-reply("नमस्ते! JAHANGIR AI तैयार है। बताइए, आज क्या काम करना है।");
-return;
+if(/नमस्ते|hello|^hi$|নমস্কাৰ/.test(t)){
+reply("नमस्ते! JAHANGIR AI V2 तैयार है। बताइए क्या काम करना है।");return;
 }
-if(/video|वीडियो|ভিডিঅ/.test(t)){
+if(/समय|time|কিমান বাজে/.test(t)){
+reply("अभी समय "+new Date().toLocaleTimeString());return;
+}
+if(/वीडियो|video|ভিডিঅ/.test(t)){
 $("topic").value=text;
-reply("Creator Agent सक्रिय है। Video Studio में अपना विषय भरकर Create Video Script दबाएँ।");
-return;
+runAgent("creator");
+reply("Creator Agent सक्रिय है। Video Studio में स्क्रिप्ट बना सकते हैं।",false);return;
 }
-if(/remind|याद|रिमाइंड|মনত/.test(t)){
-reply("Personal Agent तैयार है। नीचे Reminder सेक्शन में संदेश और समय डालकर Set Reminder दबाएँ।");
-return;
+if(/रिमाइंडर|याद दिला|reminder|মনত পেলাই/.test(t)){
+runAgent("personal");return;
 }
-if(/research|search|खोज|जानकारी|গৱেষণা/.test(t)){
-reply("Research Agent के लिए विषय बताइए। इस शुरुआती वर्जन में लाइव वेब रिसर्च कनेक्ट नहीं है।");
-return;
+if(/खोज|search|research|जानकारी|গৱেষণা/.test(t)){
+$("researchQuery").value=text;
+reply("Research Agent Google Search के लिए तैयार है। Search बटन दबाएँ।");return;
 }
-if(/business|बिजनेस|व्यापार|ব্যৱসা/.test(t)){
-reply("Business Agent तैयार है। अपना बिजनेस आइडिया लिखिए; मैं शुरुआती योजना बनाने में मदद कर सकता हूँ।");
-return;
+if(/बिजनेस|व्यापार|business|ব্যৱসা/.test(t)){
+$("businessIdea").value=text;
+runAgent("business");return;
 }
-if(/instagram|facebook|youtube|पोस्ट|publish|পোষ্ট/.test(t)){
-reply("Publishing Agent तैयार है। पहले कंटेंट की समीक्षा करें और Approval Status सेट करें। अभी पोस्ट अपने हाथ से प्रकाशित करनी होगी।");
-return;
+if(/मैसेज|message|email|ईमेल/.test(t)){
+$("messageDetails").value=text;
+runAgent("communication");return;
 }
-if(/time|समय|কিমান বাজে/.test(t)){
-reply("अभी का समय "+new Date().toLocaleTimeString()+" है।");
-return;
+if(/youtube|instagram|facebook|व्हाट्सएप|whatsapp/.test(t)){
+reply("Automation Agent में वेबसाइट चुनें और अनुमति देकर Run Approved Action दबाएँ।");return;
 }
-if(/stop|बंद करो|চুপ/.test(t)){
-stopListening();
-addMessage("Voice stopped.","bot");
-return;
+if(/टास्क|task|काम जोड़|কাম/.test(t)){
+$("taskText").value=text;
+reply("Personal Agent में आपका टास्क भर दिया है। Add Task दबाकर सेव करें।");return;
 }
-reply("आपका आदेश मिला। इस V1 में यह काम अभी कनेक्ट नहीं है। मैं इसे Activity Log में दर्ज कर रहा हूँ। आप इसे Personal, Research, Business, Creator या Communication Agent के काम के रूप में बता सकते हैं।");
+if(/बंद करो|stop|চুপ/.test(t)){
+stopListening();reply("Voice assistant बंद कर दिया गया है।",false);return;
 }
+$("agentInput").value=text;
+$("agentSelect").value="ceo";
+runAgent("ceo");
+}
+
+function runAgent(name){
+$("agentSelect").value=name;
+let messages={
+ceo:"CEO Agent सक्रिय है। अपना आदेश लिखें। मैं उसे उपलब्ध लोकल एजेंट वर्कफ़्लो में भेजूँगा।",
+personal:"Personal Agent सक्रिय है। Task और Reminder सेक्शन में अपना काम सेव करें।",
+research:"Research Agent सक्रिय है। विषय लिखें और Google पर खोजें।",
+business:"Business Agent सक्रिय है। बिजनेस आइडिया लिखें और प्लान बनाएँ।",
+creator:"Creator Agent सक्रिय है। Video Studio में विषय डालकर स्क्रिप्ट बनाएँ।",
+communication:"Communication Agent सक्रिय है। मैसेज का विवरण डालकर ड्राफ्ट बनाएँ।",
+automation:"Automation Agent सक्रिय है। वेबसाइट चुनें और अपनी अनुमति से खोलें।",
+security:"Security Agent सक्रिय है। Activity Log और Export My Data उपलब्ध हैं।"
+};
+reply(messages[name]);
+log(name.toUpperCase()+" Agent activated.");
+}
+
+function executeAgent(){
+let name=$("agentSelect").value;
+let input=$("agentInput").value.trim();
+if(!input){reply("पहले एजेंट को अपना निर्देश लिखें।");return;}
+let result="";
+if(name==="ceo"){
+result="CEO AGENT\n\nआपका निर्देश: "+input+"\n\nसुझाव: इस काम को Personal, Research, Business, Creator या Communication Agent में भेजें।";
+}
+if(name==="personal"){
+result="PERSONAL AGENT\n\nआपका काम: "+input+"\n\nइसे Task सेक्शन में सेव करें। यदि समय तय है तो Reminder सेट करें।";
+}
+if(name==="research"){
+result="RESEARCH AGENT\n\nखोज का विषय: "+input+"\n\nGoogle पर खोजने के लिए नीचे Search बटन का उपयोग करें। जानकारी को विश्वसनीय स्रोतों से जाँचें।";
+$("researchQuery").value=input;
+}
+if(name==="business"){
+$("businessIdea").value=input;
+makeBusinessPlan();
+result=$("businessOutput").textContent;
+}
+if(name==="creator"){
+$("topic").value=input;
+makeScript();
+result=$("scriptOutput").textContent;
+}
+if(name==="communication"){
+$("messageDetails").value=input;
+makeMessage();
+result=$("messageOutput").textContent;
+}
+if(name==="automation"){
+result="AUTOMATION AGENT\n\nयह निर्देश: "+input+"\n\nसुरक्षा के लिए वेबसाइट खोलने से पहले आपको सूची से वेबसाइट चुनकर अनुमति देनी होगी।";
+}
+if(name==="security"){
+result="SECURITY AGENT\n\nActivity Log में आपके हाल के कमांड और एक्शन दर्ज हैं। Export My Data से लोकल डेटा डाउनलोड करें।";
+}
+$("agentOutput").textContent=result;
+log(name.toUpperCase()+" Agent executed.");
+}
+
+function copyText(text){
+if(!text){alert("कोई कंटेंट उपलब्ध नहीं है।");return;}
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text));
+}else fallbackCopy(text);
+}
+function fallbackCopy(text){
+let area=document.createElement("textarea");
+area.value=text;document.body.appendChild(area);
+area.select();
+try{document.execCommand("copy");alert("Copied!");}catch(e){alert("Text select करके copy करें।");}
+area.remove();
+}
+function copyOutput(){copyText($("agentOutput").textContent);}
+function speakOutput(){speak($("agentOutput").textContent);}
+
+function searchWeb(){
+let q=$("researchQuery").value.trim();
+if(!q){alert("Search topic लिखें।");return;}
+log("Google search opened: "+q);
+window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
+}
+
+function makeBusinessPlan(){
+let idea=$("businessIdea").value.trim();
+if(!idea){alert("Business idea लिखें।");return;}
+businessText="JAHANGIR AI — STARTER BUSINESS PLAN\n\nBusiness Idea: "+idea+"\n\n1. TARGET CUSTOMERS\nअपने संभावित ग्राहकों की पहचान करें।\n\n2. CUSTOMER PROBLEM\nग्राहकों की कौन-सी समस्या हल होगी, यह तय करें।\n\n3. PRODUCT OR SERVICE\nशुरुआत में छोटा और उपयोगी प्रोडक्ट या सर्विस चुनें।\n\n4. STARTUP COST\nकिराया, सामान, मार्केटिंग और अन्य खर्चों का अनुमान लगाएँ।\n\n5. MARKETING\nWhatsApp, Instagram, Facebook और स्थानीय प्रचार का उपयोग करें।\n\n6. FIRST 30 DAYS\nपहले ग्राहकों से बात करें, छोटा परीक्षण करें और प्रतिक्रिया लें।\n\n7. RISK CHECK\nकमाई की गारंटी नहीं है। निवेश से पहले लागत और मांग जाँचें।";
+$("businessOutput").textContent=businessText;
+log("Business plan draft created: "+idea);
+}
+function copyBusiness(){copyText(businessText);}
+
+function makeMessage(){
+let details=$("messageDetails").value.trim();
+if(!details){alert("Message details लिखें।");return;}
+let type=$("messageType").value;
+messageText=type+"\n\nDear Sir/Madam,\n\n"+details+"\n\nThank you.";
+$("messageOutput").textContent=messageText;
+log("Communication draft created: "+type);
+}
+function copyMessage(){copyText(messageText);}
 
 function makeScript(){
-const topic=$("topic").value.trim();
-if(!topic){alert("Please enter a video topic.");return;}
-const lang=$("videoLang").value;
-const duration=$("duration").value;
-const style=$("style").value;
-
-const scripts={
-Hindi:`नमस्कार दोस्तों!
-
-आज हम जानेंगे: ${topic}।
-
-[दृश्य 1: विषय का आकर्षक परिचय]
-
-${topic} हमारे लिए क्यों खास है? इसके पीछे की कहानी, इसकी खूबसूरती और इससे जुड़ी महत्वपूर्ण बातें जानना बेहद दिलचस्प है।
-
-[दृश्य 2: मुख्य जानकारी और सुंदर दृश्य]
-
-यह थी हमारी आज की खास जानकारी। ऐसी और वीडियो के लिए हमें फॉलो करें। धन्यवाद!`,
-English:`Hello everyone!
-
-Today we explore: ${topic}.
-
-[Scene 1: Strong visual introduction]
-
-What makes ${topic} special? Let's discover its story, important details and unique features.
-
-[Scene 2: Main facts and engaging visuals]
-
-Thank you for watching. Follow us for more interesting videos!`,
-Assamese:`নমস্কাৰ বন্ধুসকল!
-
-আজি আমি জানিম: ${topic}।
-
-[দৃশ্য ১: আকৰ্ষণীয় পৰিচয়]
-
-${topic} কিয় বিশেষ? ইয়াৰ কাহিনী আৰু গুৰুত্বপূৰ্ণ কথাবোৰ জানোঁ আহক।
-
-[দৃশ্য ২: মূল তথ্য আৰু সুন্দৰ দৃশ্য]
-
-ভিডিঅ'টো চোৱাৰ বাবে ধন্যবাদ। এনে অধিক ভিডিঅ'ৰ বাবে আমাক অনুসৰণ কৰক।`
-};
-
-scriptText=`JAHANGIR AI — VIDEO DRAFT
-Topic: ${topic}
-Language: ${lang}
-Duration: ${duration}
-Style: ${style}
-
-${scripts[lang]}
-
-NOTE: Verify facts and media rights before publishing.`;
-
-$("scriptOutput").textContent=scriptText;
-approved=false;
-$("approval").value="no";
-$("approvalStatus").textContent="New draft created. Approval required.";
-log("Video script draft created: "+topic);
-}
-
-function copyScript(){
-if(!scriptText){alert("Create a script first.");return;}
-navigator.clipboard.writeText(scriptText)
-.then(()=>alert("Script copied."))
-.catch(()=>alert("Copy not available. Select and copy the text."));
-}
-
-function speakScript(){
-if(!scriptText){alert("Create a script first.");return;}
-speak(scriptText);
-}
-
-function approveContent(){
-if(!scriptText){alert("Create a script first.");return;}
-approved=$("approval").value==="yes";
-$("approvalStatus").textContent=approved?
-"Approval saved locally. You can now open a social platform and publish manually.":
-"Approval not given. Content is not approved.";
-log(approved?"User approved content for manual publishing.":"Approval not given.");
-}
-
-function openSocial(platform){
-const urls={
-youtube:"https://studio.youtube.com/",
-instagram:"https://www.instagram.com/",
-facebook:"https://www.facebook.com/"
-};
-if(urls[platform]){
-window.open(urls[platform],"_blank");
-log("Opened "+platform+" website.");
-}
-}
-
-function addReminder(){
-const message=$("reminderText").value.trim();
-const time=$("reminderTime").value;
-if(!message||!time){alert("Enter reminder message and time.");return;}
-const date=new Date(time);
-if(date<=new Date()){alert("Choose a future time.");return;}
-reminders.push({message,time:date.getTime(),done:false});
-saveReminders();
-$("reminderText").value="";
-renderReminders();
-log("Reminder created: "+message);
-if("Notification" in window&&Notification.permission==="default"){
-Notification.requestPermission();
-}
-}
-
-function saveReminders(){
-localStorage.setItem("ja_reminders",JSON.stringify(reminders));
-}
-
-function renderReminders(){
-$("reminders").innerHTML="";
-reminders.forEach((r,i)=>{
-const d=document.createElement("div");
-d.style.padding="8px";
-d.style.borderBottom="1px solid #294365";
-d.textContent=(r.done?"✓ ":"⏰ ")+r.message+" — "+new Date(r.time).toLocaleString();
-const b=document.createElement("button");
-b.textContent="Delete";
-b.className="danger";
-b.style.marginLeft="8px";
-b.style.padding="6px";
-b.onclick=()=>{
-reminders.splice(i,1);
-saveReminders();
-renderReminders();
-};
-d.appendChild(b);
-$("reminders").appendChild(d);
-});
-}
-
-function checkReminders(){
-const now=Date.now();
-reminders.forEach(r=>{
-if(!r.done&&r.time<=now){
-r.done=true;
-if("Notification" in window&&Notification.permission==="granted"){
-new Notification("JAHANGIR AI Reminder",{body:r.message});
-}
-addMessage("Reminder: "+r.message,"bot");
-speak("Reminder. "+r.message);
-log("Reminder triggered: "+r.message);
-}
-});
-saveReminders();
-}
-
-function exportData(){
-const data={
-reminders,
-activity:$("activity").textContent,
-script:scriptText
-};
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="jahangir-ai-data.json";
-a.click();
-URL.revokeObjectURL(url);
-}
-
-function clearChat(){
-$("chat").innerHTML="";
-}
-
-renderReminders();
-setInterval(checkReminders,10000);
-if("speechSynthesis" in window){
-speechSynthesis.onvoiceschanged=()=>{};
-}
-log("JAHANGIR AI V1 initialized.");
-</script>
-</body>
-</html>
+let topic=$("topic").value.trim();
+if(!topic){alert("Video topic लिखें।");return;}
+let lang=$("videoLang").value;
+let duration=$("duration").value;
+let style=$("style").value;
+let content={
+Hindi:"नमस्कार दोस्तों!\n\nआज हम जानेंगे: "+topic+"।\n\n[दृश्य 1: आकर्षक शुरुआत]\n\n"+topic+" हमारे लिए क्यों खास है? आइए इसकी कहानी और महत्वपूर्ण बातें जानते हैं।\n\n[दृश्य 2: मुख्य जानकारी और सुंदर दृश्य]\n\nयह थी आज की खास जानकारी। ऐसी और वीडियो के लिए हमें फॉलो करें। धन्यवाद!",
+English:"Hello everyone!\n\nToday we explore: "+topic+".\n\n[Scene 1: Strong visual introduction]\n\nWhat makes "+topic+" special? Let's explore its story and important details.\n\n[Scene 2: Main information and visuals]\n\nThank you for watching. Follow us for more videos!",
+Assamese:"নমস্কাৰ বন্ধুসকল!\n\nআজি আমি জানিম: "+topic+"।\n\n[দৃশ্য ১: আকৰ্ষণীয়
